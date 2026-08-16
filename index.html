@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Only and Always</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050505;
+    color: white;
+    font-family: "Caveat", cursive;
+}
+
+
+/* =========================
+   PASSWORD PAGE
+========================= */
+
+#passwordPage {
+    height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #191919 0%,
+            #080808 45%,
+            #000 100%
+        );
+}
+
+.only {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+    opacity: .7;
+}
+
+.pin {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 35px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.dot.active {
+    background: white;
+    box-shadow: 0 0 10px rgba(255,255,255,.5);
+}
+
+.keypad {
+    width: 280px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.key {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.18);
+
+    background: rgba(255,255,255,.025);
+    color: white;
+
+    font-size: 23px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.key:hover {
+    background: rgba(255,255,255,.08);
+}
+
+.key:active {
+    transform: scale(.92);
+}
+
+.unlock {
+    margin-top: 30px;
+
+    padding: 12px 38px;
+
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+
+    background: transparent;
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.unlock:hover {
+    background: white;
+    color: black;
+}
+
+.error {
+    margin-top: 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    color: #d96b6b;
+
+    opacity: 0;
+    transition: .3s;
+}
+
+
+/* =========================
+   LETTER PAGE
+========================= */
+
+#letterPage {
+    display: none;
+
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            #251012 0%,
+            #0c0809 40%,
+            #030303 100%
+        );
+}
+
+.letter {
+    width: 90%;
+    max-width: 700px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 70px 20px 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* BIG HEART */
+
+.heart {
+    width: 70px;
+    height: 70px;
+
+    position: relative;
+
+    transform: rotate(-45deg);
+
+    background: #9e2732;
+
+    margin-bottom: 55px;
+
+    animation: heartbeat 2.5s infinite ease-in-out;
+
+    box-shadow:
+        0 0 25px rgba(158,39,50,.35);
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+
+    width: 70px;
+    height: 70px;
+
+    position: absolute;
+
+    background: #9e2732;
+
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -35px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 35px;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-45deg) scale(1.08);
+    }
+}
+
+
+/* MESSAGE */
+
+.message {
+    font-size: 30px;
+    line-height: 1.45;
+
+    color: #f5eeee;
+
+    max-width: 650px;
+
+    text-shadow:
+        0 2px 15px rgba(0,0,0,.8);
+
+    margin-bottom: 35px;
+}
+
+.love {
+    font-size: 42px;
+    color: #d98b92;
+
+    margin-bottom: 8px;
+}
+
+.signature {
+    font-size: 27px;
+    color: #e6cfd1;
+}
+
+
+/* SMALL DECORATIONS */
+
+.line {
+    width: 70px;
+    height: 1px;
+
+    background: rgba(255,255,255,.25);
+
+    margin: 20px auto 25px;
+}
+
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: absolute;
+
+    color: rgba(190,70,80,.18);
+
+    font-family: Arial, sans-serif;
+
+    animation: float 10s infinite linear;
+
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-20vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .message {
+        font-size: 27px;
+    }
+
+    .love {
+        font-size: 38px;
+    }
+
+    .signature {
+        font-size: 25px;
+    }
+
+    .heart {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 50px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 60px;
+        height: 60px;
+    }
+
+    .heart::before {
+        top: -30px;
+    }
+
+    .heart::after {
+        left: 30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     PASSWORD
+========================= -->
+
+<section id="passwordPage">
+
+    <div class="only">
+        ONLY AND ALWAYS
+    </div>
+
+
+    <div class="pin">
+
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+        <div class="dot" id="dot5"></div>
+        <div class="dot" id="dot6"></div>
+        <div class="dot" id="dot7"></div>
+        <div class="dot" id="dot8"></div>
+
+    </div>
+
+
+    <div class="keypad">
+
+        <button class="key" onclick="press('1')">1</button>
+        <button class="key" onclick="press('2')">2</button>
+        <button class="key" onclick="press('3')">3</button>
+
+        <button class="key" onclick="press('4')">4</button>
+        <button class="key" onclick="press('5')">5</button>
+        <button class="key" onclick="press('6')">6</button>
+
+        <button class="key" onclick="press('7')">7</button>
+        <button class="key" onclick="press('8')">8</button>
+        <button class="key" onclick="press('9')">9</button>
+
+        <button class="key" onclick="clearPin()">C</button>
+        <button class="key" onclick="press('0')">0</button>
+        <button class="key" onclick="backspace()">←</button>
+
+    </div>
+
+
+    <button class="unlock" onclick="unlock()">
+        UNLOCK
+    </button>
+
+
+    <div class="error" id="error">
+        Wrong password
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section id="letterPage">
+
+    <span class="floating-heart" style="left:10%; animation-delay:0s;">♥</span>
+    <span class="floating-heart" style="left:25%; animation-delay:4s;">♥</span>
+    <span class="floating-heart" style="left:70%; animation-delay:2s;">♥</span>
+    <span class="floating-heart" style="left:88%; animation-delay:6s;">♥</span>
+
+
+    <div class="letter">
+
+        <div class="heart"></div>
+
+
+        <div class="message">
+
+            To the person who means more to me than words
+            could ever explain,
+
+            <br><br>
+
+            I don't think there are enough words in this world
+            to describe how grateful I am that you are a part
+            of my life. Some people come into our lives and
+            simply become a beautiful memory, but you became
+            something much more than that.
+
+            <br><br>
+
+            You became one of the people I can never imagine
+            my life without. Every laugh, every conversation,
+            every little moment we shared has a special place
+            in my heart.
+
+            <br><br>
+
+            No matter how much time passes, I hope you always
+            remember that you are deeply appreciated,
+            genuinely cared for, and loved more than you know.
+
+            <br><br>
+
+            This little page is nothing compared to everything
+            you mean to me, but I made it because I wanted you
+            to have something that reminds you of how special
+            you are to me.
+
+        </div>
+
+
+        <div class="line"></div>
+
+
+        <div class="love">
+            love you
+        </div>
+
+
+        <div class="signature">
+            With all love, Moody
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+let pin = "";
+
+const correctPassword = "06032009";
+
+
+function press(number) {
+
+    if (pin.length >= 8) {
+        return;
+    }
+
+    pin += number;
+
+    updateDots();
+}
+
+
+function backspace() {
+
+    pin = pin.slice(0, -1);
+
+    updateDots();
+}
+
+
+function clearPin() {
+
+    pin = "";
+
+    updateDots();
+}
+
+
+function updateDots() {
+
+    for (let i = 1; i <= 8; i++) {
+
+        const dot = document.getElementById("dot" + i);
+
+        if (i <= pin.length) {
+            dot.classList.add("active");
+        } else {
+            dot.classList.remove("active");
+        }
+
+    }
+}
+
+
+function unlock() {
+
+    if (pin === correctPassword) {
+
+        document.getElementById("passwordPage").style.display = "none";
+
+        document.getElementById("letterPage").style.display = "block";
+
+    } else {
+
+        const error = document.getElementById("error");
+
+        error.style.opacity = "1";
+
+        pin = "";
+
+        updateDots();
+
+        setTimeout(() => {
+            error.style.opacity = "0";
+        }, 1500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Only and Always</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050505;
+    color: white;
+    font-family: "Caveat", cursive;
+}
+
+
+/* =========================
+   PASSWORD PAGE
+========================= */
+
+#passwordPage {
+    height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #191919 0%,
+            #080808 45%,
+            #000 100%
+        );
+}
+
+.only {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+    opacity: .7;
+}
+
+.pin {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 35px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    transition: .2s;
+}
+
+.dot.active {
+    background: white;
+    box-shadow: 0 0 10px rgba(255,255,255,.5);
+}
+
+.keypad {
+    width: 280px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.key {
+    width: 70px;
+    height: 70px;
+
+    margin: auto;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.18);
+
+    background: rgba(255,255,255,.025);
+    color: white;
+
+    font-size: 23px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.key:hover {
+    background: rgba(255,255,255,.08);
+}
+
+.key:active {
+    transform: scale(.92);
+}
+
+.unlock {
+    margin-top: 30px;
+
+    padding: 12px 38px;
+
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 30px;
+
+    background: transparent;
+    color: white;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.unlock:hover {
+    background: white;
+    color: black;
+}
+
+.error {
+    margin-top: 15px;
+
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+
+    color: #d96b6b;
+
+    opacity: 0;
+    transition: .3s;
+}
+
+
+/* =========================
+   LETTER PAGE
+========================= */
+
+#letterPage {
+    display: none;
+
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            #251012 0%,
+            #0c0809 40%,
+            #030303 100%
+        );
+}
+
+.letter {
+    width: 90%;
+    max-width: 700px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 70px 20px 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* BIG HEART */
+
+.heart {
+    width: 70px;
+    height: 70px;
+
+    position: relative;
+
+    transform: rotate(-45deg);
+
+    background: #9e2732;
+
+    margin-bottom: 55px;
+
+    animation: heartbeat 2.5s infinite ease-in-out;
+
+    box-shadow:
+        0 0 25px rgba(158,39,50,.35);
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+
+    width: 70px;
+    height: 70px;
+
+    position: absolute;
+
+    background: #9e2732;
+
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -35px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 35px;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(-45deg) scale(1.08);
+    }
+}
+
+
+/* MESSAGE */
+
+.message {
+    font-size: 30px;
+    line-height: 1.45;
+
+    color: #f5eeee;
+
+    max-width: 650px;
+
+    text-shadow:
+        0 2px 15px rgba(0,0,0,.8);
+
+    margin-bottom: 35px;
+}
+
+.love {
+    font-size: 42px;
+    color: #d98b92;
+
+    margin-bottom: 8px;
+}
+
+.signature {
+    font-size: 27px;
+    color: #e6cfd1;
+}
+
+
+/* SMALL DECORATIONS */
+
+.line {
+    width: 70px;
+    height: 1px;
+
+    background: rgba(255,255,255,.25);
+
+    margin: 20px auto 25px;
+}
+
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: absolute;
+
+    color: rgba(190,70,80,.18);
+
+    font-family: Arial, sans-serif;
+
+    animation: float 10s infinite linear;
+
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: .5;
+    }
+
+    100% {
+        transform: translateY(-20vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .message {
+        font-size: 27px;
+    }
+
+    .love {
+        font-size: 38px;
+    }
+
+    .signature {
+        font-size: 25px;
+    }
+
+    .heart {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 50px;
+    }
+
+    .heart::before,
+    .heart::after {
+        width: 60px;
+        height: 60px;
+    }
+
+    .heart::before {
+        top: -30px;
+    }
+
+    .heart::after {
+        left: 30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     PASSWORD
+========================= -->
+
+<section id="passwordPage">
+
+    <div class="only">
+        ONLY AND ALWAYS
+    </div>
+
+
+    <div class="pin">
+
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+        <div class="dot" id="dot5"></div>
+        <div class="dot" id="dot6"></div>
+        <div class="dot" id="dot7"></div>
+        <div class="dot" id="dot8"></div>
+
+    </div>
+
+
+    <div class="keypad">
+
+        <button class="key" onclick="press('1')">1</button>
+        <button class="key" onclick="press('2')">2</button>
+        <button class="key" onclick="press('3')">3</button>
+
+        <button class="key" onclick="press('4')">4</button>
+        <button class="key" onclick="press('5')">5</button>
+        <button class="key" onclick="press('6')">6</button>
+
+        <button class="key" onclick="press('7')">7</button>
+        <button class="key" onclick="press('8')">8</button>
+        <button class="key" onclick="press('9')">9</button>
+
+        <button class="key" onclick="clearPin()">C</button>
+        <button class="key" onclick="press('0')">0</button>
+        <button class="key" onclick="backspace()">←</button>
+
+    </div>
+
+
+    <button class="unlock" onclick="unlock()">
+        UNLOCK
+    </button>
+
+
+    <div class="error" id="error">
+        Wrong password
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section id="letterPage">
+
+    <span class="floating-heart" style="left:10%; animation-delay:0s;">♥</span>
+    <span class="floating-heart" style="left:25%; animation-delay:4s;">♥</span>
+    <span class="floating-heart" style="left:70%; animation-delay:2s;">♥</span>
+    <span class="floating-heart" style="left:88%; animation-delay:6s;">♥</span>
+
+
+    <div class="letter">
+
+        <div class="heart"></div>
+
+
+        <div class="message">
+
+            To the person who means more to me than words
+            could ever explain,
+
+            <br><br>
+
+            I don't think there are enough words in this world
+            to describe how grateful I am that you are a part
+            of my life. Some people come into our lives and
+            simply become a beautiful memory, but you became
+            something much more than that.
+
+            <br><br>
+
+            You became one of the people I can never imagine
+            my life without. Every laugh, every conversation,
+            every little moment we shared has a special place
+            in my heart.
+
+            <br><br>
+
+            No matter how much time passes, I hope you always
+            remember that you are deeply appreciated,
+            genuinely cared for, and loved more than you know.
+
+            <br><br>
+
+            This little page is nothing compared to everything
+            you mean to me, but I made it because I wanted you
+            to have something that reminds you of how special
+            you are to me.
+
+        </div>
+
+
+        <div class="line"></div>
+
+
+        <div class="love">
+            love you
+        </div>
+
+
+        <div class="signature">
+            With all love, Moody
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+let pin = "";
+
+const correctPassword = "06032009";
+
+
+function press(number) {
+
+    if (pin.length >= 8) {
+        return;
+    }
+
+    pin += number;
+
+    updateDots();
+}
+
+
+function backspace() {
+
+    pin = pin.slice(0, -1);
+
+    updateDots();
+}
+
+
+function clearPin() {
+
+    pin = "";
+
+    updateDots();
+}
+
+
+function updateDots() {
+
+    for (let i = 1; i <= 8; i++) {
+
+        const dot = document.getElementById("dot" + i);
+
+        if (i <= pin.length) {
+            dot.classList.add("active");
+        } else {
+            dot.classList.remove("active");
+        }
+
+    }
+}
+
+
+function unlock() {
+
+    if (pin === correctPassword) {
+
+        document.getElementById("passwordPage").style.display = "none";
+
+        document.getElementById("letterPage").style.display = "block";
+
+    } else {
+
+        const error = document.getElementById("error");
+
+        error.style.opacity = "1";
+
+        pin = "";
+
+        updateDots();
+
+        setTimeout(() => {
+            error.style.opacity = "0";
+        }, 1500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
